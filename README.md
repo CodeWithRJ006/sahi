@@ -3,7 +3,6 @@
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![CI](https://github.com/CodeWithRJ006/sahi/actions/workflows/test.yml/badge.svg)](https://github.com/CodeWithRJ006/sahi/actions/workflows/test.yml)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](#running-tests)
 
 **SAHI** is an open-source evaluation benchmark and deterministic safety guard designed to prevent catastrophic monetary transfer errors in Indic voice banking agents.
 
@@ -51,6 +50,16 @@ SAHI establishes the core architectural principle: **an LLM-generated amount is 
 ---
 
 ## Architecture Pipeline
+
+```mermaid
+flowchart TD
+    A[Spoken Utterance / Audio] --> B[Dual-Mode ASR / Transcript]
+    B --> C[Multilingual AmountEngine]
+    C --> D[Deterministic SahiGuard]
+    D -->|Safe + Within Limit| E[Confirmation Binding]
+    D -->|Mismatch / Ambiguous / High-Value| F[Clarify / Escalate]
+    E -->|Confirmed| G[Atomic MockBankDatabase SQLite]
+```
 
 ```
            Spoken User Utterance / Audio
@@ -230,6 +239,16 @@ The mock bank ledger (`MockBankDatabase`) is an **isolated SQLite simulation**.
 
 ---
 
+## Project Status
+
+- **Works:** Multilingual `AmountEngine` (Hindi, Telugu, Hinglish, Indian English), `SahiGuard` agreement/mismatch/confusable checks, FastAPI `MockBankDatabase` simulation UI, and 146 offline unit/integration tests (1 opt-in live Sarvam test skipped by default).
+- **Scope:** Simulation-only research prototype; never connects to real banking or UPI infrastructure.
+- **Next:** Expanding dialectal colloquialisms and acoustic stress-testing across live speakers.
+
 ## License
 
 Distributed under the Apache 2.0 License. See [LICENSE](LICENSE) for details.
+
+---
+
+*Built with AI coding assistance (Google Antigravity); design and verification by me.*
